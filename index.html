@@ -3,56 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Müzik Çalarlar</title>
+    <title>Müzik Oynatıcı</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
             height: 100vh;
             margin: 0;
-            background-color: #121212;
+            background: linear-gradient(135deg, #1e1e2f, #121212);
             color: #ffffff;
         }
-        .container {
+        .card {
             text-align: center;
-            padding: 20px;
-            border-radius: 10px;
-            background-color: #1e1e1e;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            padding: 30px;
+            border-radius: 16px;
+            background-color: #2a2a3d;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            max-width: 320px;
+            width: 100%;
         }
-        button {
-            padding: 10px 20px;
+        audio {
+            width: 100%;
+            margin-top: 15px;
+        }
+        .btn-play {
+            padding: 12px 24px;
             font-size: 16px;
+            font-weight: bold;
             background-color: #1db954;
             color: white;
             border: none;
-            border-radius: 20px;
+            border-radius: 25px;
             cursor: pointer;
             margin-top: 15px;
+            transition: transform 0.2s, background-color 0.2s;
         }
-        button:hover {
+        .btn-play:hover {
             background-color: #1ed760;
+            transform: scale(1.05);
+        }
+        .warning-text {
+            color: #ffb74d;
+            font-size: 13px;
+            margin-top: 15px;
+            line-height: 1.4;
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <h2>Şarkı Çalınıyor 🎵</h2>
+    <div class="card">
+        <h2>Müzik Çalınıyor 🎵</h2>
         
-        <!-- Ses Oynatıcı -->
+        <!-- MP3 DOSYANIZIN ADINI AŞAĞIDAKİ SRC KISMINA YAZIN -->
         <audio id="audioPlayer" controls autoplay loop>
-            <source src="muzik.mp3" type="audio/mpeg">
-            Tarayıcınız audio öğesini desteklemiyor.
+            <source src="Real_Boston_Richey.mp3" type="audio/mpeg">
+            Tarayıcınız ses ögesini desteklemiyor.
         </audio>
 
-        <p id="warningText" style="display:none; color: #ff9800; font-size: 14px; margin-top: 10px;">
-            Tarayıcı kısıtlaması nedeniyle müziği başlatmak için lütfen aşağıdaki butona tıklayın:
+        <p id="warningText" class="warning-text" style="display:none;">
+            Tarayıcınız otomatik ses çalmayı engelledi. Dinlemek için aşağıdaki butona basın:
         </p>
-        <button id="playBtn" style="display:none;" onclick="playAudio()">Müziği Başlat ▶</button>
+        <button id="playBtn" class="btn-play" style="display:none;" onclick="playAudio()">Müziği Başlat ▶</button>
     </div>
 
     <script>
@@ -60,13 +74,13 @@
         const playBtn = document.getElementById('playBtn');
         const warningText = document.getElementById('warningText');
 
-        // Otomatik oynatmayı dene
+        // Otomatik başlatmayı dene
         window.addEventListener('DOMContentLoaded', () => {
             const playPromise = audio.play();
 
             if (playPromise !== undefined) {
                 playPromise.catch(() => {
-                    // Tarayıcı otomatik oynatmaya engel olduysa butonu göster
+                    // Tarayıcı engel olursa butonu göster
                     playBtn.style.display = 'inline-block';
                     warningText.style.display = 'block';
                 });
