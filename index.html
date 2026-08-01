@@ -1,1 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Müzik Çalarlar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #121212;
+            color: #ffffff;
+        }
+        .container {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #1e1e1e;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #1db954;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        button:hover {
+            background-color: #1ed760;
+        }
+    </style>
+</head>
+<body>
 
+    <div class="container">
+        <h2>Şarkı Çalınıyor 🎵</h2>
+        
+        <!-- Ses Oynatıcı -->
+        <audio id="audioPlayer" controls autoplay loop>
+            <source src="muzik.mp3" type="audio/mpeg">
+            Tarayıcınız audio öğesini desteklemiyor.
+        </audio>
+
+        <p id="warningText" style="display:none; color: #ff9800; font-size: 14px; margin-top: 10px;">
+            Tarayıcı kısıtlaması nedeniyle müziği başlatmak için lütfen aşağıdaki butona tıklayın:
+        </p>
+        <button id="playBtn" style="display:none;" onclick="playAudio()">Müziği Başlat ▶</button>
+    </div>
+
+    <script>
+        const audio = document.getElementById('audioPlayer');
+        const playBtn = document.getElementById('playBtn');
+        const warningText = document.getElementById('warningText');
+
+        // Otomatik oynatmayı dene
+        window.addEventListener('DOMContentLoaded', () => {
+            const playPromise = audio.play();
+
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                    // Tarayıcı otomatik oynatmaya engel olduysa butonu göster
+                    playBtn.style.display = 'inline-block';
+                    warningText.style.display = 'block';
+                });
+            }
+        });
+
+        function playAudio() {
+            audio.play();
+            playBtn.style.display = 'none';
+            warningText.style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
