@@ -12,43 +12,29 @@
             align-items: center;
             height: 100vh;
             margin: 0;
-            background: linear-gradient(135deg, #1e1e2f, #121212);
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
             color: #ffffff;
+            cursor: pointer; /* Sayfanın her yerinin tıklanabilir olduğunu gösterir */
+            user-select: none;
         }
         .card {
             text-align: center;
-            padding: 30px;
-            border-radius: 16px;
-            background-color: #2a2a3d;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-            max-width: 320px;
+            padding: 40px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            max-width: 350px;
             width: 100%;
+        }
+        h2 {
+            margin-bottom: 20px;
+            font-weight: 400;
         }
         audio {
             width: 100%;
-            margin-top: 15px;
-        }
-        .btn-play {
-            padding: 12px 24px;
-            font-size: 16px;
-            font-weight: bold;
-            background-color: #1db954;
-            color: white;
-            border: none;
-            border-radius: 25px;
-            cursor: pointer;
-            margin-top: 15px;
-            transition: transform 0.2s, background-color 0.2s;
-        }
-        .btn-play:hover {
-            background-color: #1ed760;
-            transform: scale(1.05);
-        }
-        .warning-text {
-            color: #ffb74d;
-            font-size: 13px;
-            margin-top: 15px;
-            line-height: 1.4;
+            margin-top: 10px;
         }
     </style>
 </head>
@@ -57,41 +43,52 @@
     <div class="card">
         <h2>Müzik Çalınıyor 🎵</h2>
         
-        <!-- MP3 DOSYANIZIN ADINI AŞAĞIDAKİ SRC KISMINA YAZIN -->
+        <!-- Ses Oynatıcı -->
         <audio id="audioPlayer" controls autoplay loop>
             <source src="Real_Boston_Richey.mp3" type="audio/mpeg">
             Tarayıcınız ses ögesini desteklemiyor.
         </audio>
-
-        <p id="warningText" class="warning-text" style="display:none;">
-            Tarayıcınız otomatik ses çalmayı engelledi. Dinlemek için aşağıdaki butona basın:
-        </p>
-        <button id="playBtn" class="btn-play" style="display:none;" onclick="playAudio()">Müziği Başlat ▶</button>
     </div>
 
     <script>
         const audio = document.getElementById('audioPlayer');
-        const playBtn = document.getElementById('playBtn');
-        const warningText = document.getElementById('warningText');
 
-        // Otomatik başlatmayı dene
-        window.addEventListener('DOMContentLoaded', () => {
+        // Sayfa yüklendiğinde otomatik çalmayı dene
+        function tryAutoplay() {
             const playPromise = audio.play();
 
             if (playPromise !== undefined) {
-                playPromise.catch(() => {
-                    // Tarayıcı engel olursa butonu göster
-                    playBtn.style.display = 'inline-block';
-                    warningText.style.display = 'block';
+                playPromise.then(() => {
+                    // Otomatik oynatma başarılı oldu
+                    removeInteractionListeners();
+                }).catch(() => {
+                    // Tarayıcı engel oldu, kullanıcının ilk dokunuşunu/tıklamasını bekle
+                    addInteractionListeners();
                 });
             }
-        });
-
-        function playAudio() {
-            audio.play();
-            playBtn.style.display = 'none';
-            warningText.style.display = 'none';
         }
+
+        // Kullanıcı ekranda HERHANGİ bir yere tıkladığı/dokunduğu anda müziği başlatır
+        function handleFirstInteraction() {
+            audio.play().then(() => {
+                removeInteractionListeners();
+            }).catch(e => console.log("Oynatma hatası:", e));
+        }
+
+        function addInteractionListeners() {
+            window.addEventListener('click', handleFirstInteraction, { once: true });
+            window.addEventListener('touchstart', handleFirstInteraction, { once: true });
+            window.addEventListener('keydown', handleFirstInteraction, { once: true });
+        }
+
+        function removeInteractionListeners() {
+            window.removeEventListener('click', handleFirstInteraction);
+            window.removeEventListener('touchstart', handleFirstInteraction);
+            window.removeEventListener('keydown', handleFirstInteraction);
+        }
+
+        // Sayfa hazır olduğunda dene
+        window.addEventListener('DOMContentLoaded', tryAutoplay);
     </script>
 
 </body>
