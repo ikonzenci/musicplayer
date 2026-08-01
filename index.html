@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Müzik Oynatıcı</title>
+    <title>Real Boston Richey</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -14,7 +14,7 @@
             margin: 0;
             background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
             color: #ffffff;
-            cursor: pointer; /* Sayfanın her yerinin tıklanabilir olduğunu gösterir */
+            cursor: pointer;
             user-select: none;
         }
         .card {
@@ -41,9 +41,9 @@
 <body>
 
     <div class="card">
-        <h2>Müzik Çalınıyor 🎵</h2>
+        <h2>Real Boston Richey 🎵</h2>
         
-        <!-- Ses Oynatıcı -->
+        <!-- MP3 Dosyası Göreceli (Relative) Yol Kullanarak Tanımlandı -->
         <audio id="audioPlayer" controls autoplay loop>
             <source src="Real_Boston_Richey.mp3" type="audio/mpeg">
             Tarayıcınız ses ögesini desteklemiyor.
@@ -59,16 +59,16 @@
 
             if (playPromise !== undefined) {
                 playPromise.then(() => {
-                    // Otomatik oynatma başarılı oldu
+                    // Otomatik oynatma başarılı olduysa dinleyicileri kaldır
                     removeInteractionListeners();
                 }).catch(() => {
-                    // Tarayıcı engel oldu, kullanıcının ilk dokunuşunu/tıklamasını bekle
+                    // Tarayıcı engellerse kullanıcının sayfaya ilk dokunuşunu bekle
                     addInteractionListeners();
                 });
             }
         }
 
-        // Kullanıcı ekranda HERHANGİ bir yere tıkladığı/dokunduğu anda müziği başlatır
+        // Kullanıcı sayfada herhangi bir yere tıkladığı/dokunduğu an müziği başlatır
         function handleFirstInteraction() {
             audio.play().then(() => {
                 removeInteractionListeners();
@@ -87,7 +87,7 @@
             window.removeEventListener('keydown', handleFirstInteraction);
         }
 
-        // Sayfa hazır olduğunda dene
+        // Sayfa hazır olduğunda çalıştır
         window.addEventListener('DOMContentLoaded', tryAutoplay);
     </script>
 
